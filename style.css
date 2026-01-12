@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  font-family: 'MedievalSharp', cursive;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CASAL */
+.couple {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 300px;
+  z-index: 3;
+}
+
+/* TEXTO ABAIXO DO CASAL */
+.message {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: linear-gradient(to right, #ff0000 50%, #ffffff 50%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 5px #000;
+  z-index: 4;
+}
+
+/* BRILHO PULSANTE NAS ESTRELAS */
+.glow {
+  color: #ff0000;
+  text-shadow: 0 0 5px #ff0000, 0 0 10px #ff6666, 0 0 15px #ff9999, 0 0 20px #ffffff;
+  animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% { text-shadow: 0 0 5px #ff0000, 0 0 10px #ff6666, 0 0 15px #ff9999, 0 0 20px #ffffff; }
+  50% { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff9999, 0 0 30px #ffcccc, 0 0 40px #ffffff; }
+  100% { text-shadow: 0 0 5px #ff0000, 0 0 10px #ff6666, 0 0 15px #ff9999, 0 0 20px #ffffff; }
+}
+
+/* CONTAINER DAS PÉTALAS */
+.petals-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* PÉTALAS CSS */
+.petal {
+  position: absolute;
+  width: 15px;
+  height: 20px;
+  background: pink;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 2;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
